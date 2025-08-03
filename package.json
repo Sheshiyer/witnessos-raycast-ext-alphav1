@@ -1,0 +1,213 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "witnessos-consciousness",
+  "title": "WitnessOS: Consciousness Platform",
+  "description": "Access advanced consciousness engines and AI-powered spiritual guidance. Features numerology, tarot, biorhythm, I-Ching, human design analysis with AI synthesis.",
+  "icon": "extension-icon.png",
+  "author": "mage_narayan",
+  "categories": [
+    "Productivity",
+    "AI",
+    "Fun",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "version": "2.0.0",
+  "commands": [
+    {
+      "name": "unified-consciousness-dashboard",
+      "title": "🧠 WitnessOS Consciousness Platform",
+      "subtitle": "Unified Spiritual Dashboard",
+      "description": "Central hub for all consciousness exploration with integrated API token setup: engines, history, timeline, AI synthesis, and profile management",
+      "mode": "view",
+      "keywords": [
+        "consciousness",
+        "dashboard",
+        "engines",
+        "numerology",
+        "biorhythm",
+        "tarot",
+        "iching",
+        "human design",
+        "history",
+        "timeline",
+        "ai",
+        "synthesis"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "kazuhana",
+      "title": "Kazuhana (数花)",
+      "description": "Calculate comprehensive numerology profile and life path analysis using the Number Flower consciousness engine"
+    },
+    {
+      "name": "mirai-no-kagami",
+      "title": "Mirai no Kagami (未来の鏡)",
+      "description": "Divine future insights through the Mirror of Futures tarot consciousness engine"
+    },
+    {
+      "name": "kodai-no-koe",
+      "title": "Kodai no Koe (古代の声)",
+      "description": "Channel ancient wisdom through the Ancient Voice I-Ching consciousness engine"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiBaseUrl",
+      "type": "textfield",
+      "required": false,
+      "title": "API Base URL",
+      "description": "WitnessOS API endpoint (leave empty for production)",
+      "default": "https://api.witnessos.space",
+      "placeholder": "https://api.witnessos.space"
+    },
+    {
+      "name": "fullName",
+      "type": "textfield",
+      "required": false,
+      "title": "Full Name",
+      "description": "Your complete name for consciousness calculations",
+      "default": "Sheshnarayan Iyer",
+      "placeholder": "Sheshnarayan Iyer"
+    },
+    {
+      "name": "birthDate",
+      "type": "textfield",
+      "required": false,
+      "title": "Birth Date",
+      "description": "Your birth date in YYYY-MM-DD format",
+      "default": "",
+          "placeholder": "YYYY-MM-DD"
+    },
+    {
+      "name": "birthTime",
+      "type": "textfield",
+      "required": false,
+      "title": "Birth Time",
+      "description": "Your birth time in HH:MM format (for Human Design)",
+      "default": "",
+          "placeholder": "HH:MM"
+    },
+    {
+      "name": "birthLocation",
+      "type": "textfield",
+      "required": false,
+      "title": "Birth Location",
+      "description": "Your birth location (for Human Design)",
+      "default": "Bengaluru, Karnataka, India",
+      "placeholder": "Bengaluru, Karnataka, India"
+    },
+    {
+      "name": "skipBreathingExercise",
+      "type": "checkbox",
+      "required": false,
+      "title": "Skip Breathing Exercise",
+      "description": "Skip the breathing exercise after API token setup (admin only)",
+      "default": false,
+      "label": "Skip breathing exercise for admin users"
+    },
+    {
+      "name": "enableBackgroundRefresh",
+      "type": "checkbox",
+      "required": false,
+      "title": "Enable Background Refresh",
+      "description": "Automatically refresh consciousness data in the background",
+      "default": true,
+      "label": "Enable automatic data refresh"
+    },
+    {
+      "name": "cacheTimeout",
+      "type": "dropdown",
+      "required": false,
+      "title": "Cache Timeout",
+      "description": "How long to cache consciousness engine results",
+      "default": "60",
+      "data": [
+        {
+          "title": "15 minutes",
+          "value": "15"
+        },
+        {
+          "title": "1 hour",
+          "value": "60"
+        },
+        {
+          "title": "6 hours",
+          "value": "360"
+        },
+        {
+          "title": "24 hours",
+          "value": "1440"
+        }
+      ]
+    },
+    {
+      "name": "preferredEngines",
+      "type": "textfield",
+      "required": false,
+      "title": "Preferred Engines",
+      "description": "Comma-separated list of preferred consciousness engines",
+      "default": "numerology,biorhythm,tarot,iching,human_design,enneagram,vedic_astrology,gene_keys,chakra_analysis",
+      "placeholder": "numerology,biorhythm,tarot,iching"
+    },
+    {
+      "name": "apiToken",
+      "type": "password",
+      "required": true,
+      "title": "API Token",
+      "description": "Your WitnessOS API authentication token",
+      "placeholder": "Enter your API token"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.101.1",
+    "@raycast/utils": "^1.17.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/jest": "^30.0.0",
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "jest": "^30.0.5",
+    "prettier": "^3.5.3",
+    "ts-jest": "^29.4.0",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "jest",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  },
+  "keywords": [
+    "consciousness",
+    "spiritual",
+    "numerology",
+    "tarot",
+    "biorhythm",
+    "human-design",
+    "i-ching",
+    "ai",
+    "anime",
+    "zanpakuto",
+    "personal-development",
+    "mystical",
+    "guidance",
+    "synthesis"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/witnessos-raycast"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/witnessos-raycast/issues"
+  },
+  "homepage": "https://witnessos.space"
+}
